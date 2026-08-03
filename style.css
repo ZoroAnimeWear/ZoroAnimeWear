@@ -1,0 +1,440 @@
+/* ==========================================
+   1. CSS Variables & Universal Reset
+   ========================================== */
+:root {
+    --primary-color: #ff6600;
+    --primary-hover: #e05500;
+    --dark-bg: #111111;
+    --dark-card: #1e1e1e;
+    --light-bg: #f4f4f4;
+    --text-dark: #222222;
+    --text-light: #ffffff;
+    --text-muted: #aaaaaa;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   2. Header & Navigation
+   ========================================== */
+header {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+}
+
+nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 24px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* ==========================================
+   3. Hero Section
+   ========================================== */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    background: url("https://i.ibb.co/zWc9kfk9/IMG-20260719-064949-550.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-light);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.85) 100%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 50px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #dddddd;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.hero-btn {
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.hero-btn.primary {
+    background: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+}
+
+.hero-btn.primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.hero-btn.secondary {
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--text-light);
+}
+
+.hero-btn.secondary:hover {
+    background: var(--text-light);
+    color: var(--dark-bg);
+    transform: translateY(-2px);
+}
+
+.hero-features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   4. Promotional Ad Cards Grid
+   ========================================== */
+.promo-ads {
+    max-width: 1200px;
+    margin: -40px auto 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.ad-card {
+    border-radius: var(--border-radius);
+    padding: 30px;
+    color: var(--text-light);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+}
+
+.ad-card:hover {
+    transform: translateY(-5px);
+}
+
+.ad-1 {
+    background: linear-gradient(135deg, #111111 0%, #2c2c2c 100%);
+    border-left: 5px solid var(--primary-color);
+}
+
+.ad-2 {
+    background: linear-gradient(135deg, #ff6600 0%, #b34700 100%);
+    border-left: 5px solid #111111;
+}
+
+.ad-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ad-badge.HOT {
+    background: #111111;
+}
+
+.ad-content h2 {
+    font-size: 26px;
+    margin: 10px 0 6px 0;
+}
+
+.ad-content p {
+    font-size: 14px;
+    margin-bottom: 18px;
+    opacity: 0.9;
+}
+
+.ad-btn {
+    background: var(--text-light);
+    color: var(--dark-bg);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.ad-btn:hover {
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+/* ==========================================
+   5. Product Grid & Cards
+   ========================================== */
+.products {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.card h3 {
+    font-size: 18px;
+    padding: 16px 16px 8px 16px;
+    color: var(--text-dark);
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-color);
+    padding: 0 16px 16px 16px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px 16px 16px;
+    margin-top: auto;
+}
+
+.buy, 
+.add-cart {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.buy {
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+.buy:hover {
+    background: #333333;
+}
+
+.add-cart {
+    background: var(--primary-color);
+    color: var(--text-light);
+}
+
+.add-cart:hover {
+    background: var(--primary-hover);
+}
+
+/* ==========================================
+   6. Mid-Page Banner
+   ========================================== */
+.mid-ad-banner {
+    background: linear-gradient(90deg, #111111 0%, #1e3a8a 50%, #4c1d95 100%);
+    color: var(--text-light);
+    text-align: center;
+    padding: 50px 20px;
+    margin: 50px 0;
+}
+
+.mid-ad-tag {
+    background: var(--primary-color);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.mid-ad-content h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.mid-ad-content p {
+    font-size: 16px;
+    margin-bottom: 24px;
+    color: #dddddd;
+}
+
+.mid-ad-btn {
+    background: var(--text-light);
+    color: var(--dark-bg);
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mid-ad-btn:hover {
+    background: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* ==========================================
+   7. Footer
+   ========================================== */
+footer {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 6px 0;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   8. Responsive Design
+   ========================================== */
+@media (max-width: 992px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .promo-ads {
+        grid-template-columns: 1fr;
+        margin-top: 20px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .mid-ad-content h2 {
+        font-size: 24px;
+    }
+}
